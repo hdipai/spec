@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hdip.dev/schemas/0.1/brief.schema.json",
+  "title": "HDIP 0.1 Brief (parent agent to child agent)",
+  "type": "object",
+  "required": ["hdip", "type", "id", "goal"],
+  "properties": {
+    "hdip": {"const": "0.1"},
+    "type": {"const": "brief"},
+    "id": {"type": "string", "minLength": 1},
+    "parent": {"type": "string"},
+    "instruction": {"type": "string", "description": "Instruction line, section 3", "pattern": "^(⟦|\\[\\[)"},
+    "goal": {"type": "string", "minLength": 1, "description": "One goal, in plain language"},
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "oneOf": [
+          {"required": ["ref"], "properties": {"ref": {"type": "string", "pattern": "^(file|url|cmd|mem|msg):"}, "why": {"type": "string"}}},
+          {"required": ["text"], "properties": {"text": {"type": "string"}}}
+        ]
+      }
+    },
+    "ruled_out": {"type": "array", "items": {"type": "string"}},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "deliverable": {
+      "type": "object",
+      "properties": {
+        "shape": {"enum": ["report", "text", "patch", "file"]},
+        "result_format": {"type": "string"},
+        "max_tokens": {"type": "integer", "minimum": 1}
+      }
+    },
+    "done_when": {"type": "array", "items": {"type": "string"}},
+    "budget": {
+      "type": "object",
+      "properties": {
+        "max_tool_calls": {"type": "integer", "minimum": 0},
+        "max_seconds": {"type": "number", "minimum": 0},
+        "detail": {"enum": ["min", "bal", "full"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "hdip": "0.1",
+  "type": "latent-offer",
+  "id": "lo-1",
+  "model": {
+    "family": "gemma",
+    "name": "gemma4:12b",
+    "weights_sha256": "…",
+    "tokenizer_sha256": "…"
+  },
+  "representation": {
+    "kind": "hidden_state",
+    "layer": 24,
+    "dim": 3840,
+    "dtype": "float16",
+    "positions": "last_k",
+    "k": 32
+  },
+  "projection": {
+    "name": "lm_head_to_embed",
+    "scope": "within_model",
+    "method": "ridge"
+  }
+}

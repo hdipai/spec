@@ -1,0 +1,32 @@
+{
+  "hdip": "0.1",
+  "type": "report",
+  "id": "r-91c2",
+  "brief": "b-7f3a",
+  "status": "done",
+  "result": "Refresh used the expiry of the old token. Fixed in session.py:88; test passes.",
+  "evidence": [
+    {
+      "ref": "file:src/auth/session.py#L80-L95"
+    },
+    {
+      "ref": "cmd:pytest tests/test_auth.py",
+      "outcome": "12 passed"
+    }
+  ],
+  "changes": [
+    {
+      "ref": "file:src/auth/session.py",
+      "summary": "use new token's expiry"
+    }
+  ],
+  "open_questions": [],
+  "confidence": "high",
+  "usage": {
+    "in_tokens": 18234,
+    "out_tokens": 211,
+    "tool_calls": 9,
+    "seconds": 74.2,
+    "measured": true
+  }
+}

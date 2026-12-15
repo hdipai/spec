@@ -1,0 +1,41 @@
+{
+  "hdip": "0.1",
+  "type": "brief",
+  "id": "b-7f3a",
+  "parent": "session-or-agent-id",
+  "instruction": "⟦FIX⟨failing_login_test⟩|+root_cause|¬change_public_api|LEN≤150w⟧",
+  "goal": "Make tests/test_auth.py::test_login pass without changing the public API.",
+  "context": [
+    {
+      "ref": "file:src/auth/session.py",
+      "why": "token refresh lives here"
+    },
+    {
+      "ref": "cmd:pytest tests/test_auth.py -x",
+      "why": "reproduces the failure"
+    },
+    {
+      "text": "Failure started after commit 1d54836."
+    }
+  ],
+  "ruled_out": [
+    "clock skew in CI"
+  ],
+  "constraints": [
+    "Do not touch migrations/"
+  ],
+  "deliverable": {
+    "shape": "report",
+    "result_format": "md",
+    "max_tokens": 400
+  },
+  "done_when": [
+    "test passes",
+    "no other test newly fails"
+  ],
+  "budget": {
+    "max_tool_calls": 40,
+    "max_seconds": 600,
+    "detail": "bal"
+  }
+}

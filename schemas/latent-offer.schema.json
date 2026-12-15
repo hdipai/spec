@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hdip.dev/schemas/0.1/latent-offer.schema.json",
+  "title": "HDIP 0.1 latent extension offer (experimental, section 8)",
+  "type": "object",
+  "required": [
+    "hdip",
+    "type",
+    "id",
+    "model",
+    "representation"
+  ],
+  "properties": {
+    "hdip": {
+      "const": "0.1"
+    },
+    "type": {
+      "enum": [
+        "latent-offer",
+        "latent-accept",
+        "latent-decline"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "family",
+        "name",
+        "weights_sha256",
+        "tokenizer_sha256"
+      ],
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "weights_sha256": {
+          "type": "string"
+        },
+        "tokenizer_sha256": {
+          "type": "string"
+        }
+      }
+    },
+    "representation": {
+      "type": "object",
+      "required": [
+        "kind",
+        "layer",
+        "dim",
+        "dtype"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "hidden_state",
+            "kv_cache",
+            "embedding"
+          ]
+        },
+        "layer": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "const": "all"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "one layer, a list of layers, or 'all' (kv_cache)"
+        },
+        "dim": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dtype": {
+          "enum": [
+            "float16",
+            "bfloat16",
+            "float32"
+          ]
+        },
+        "positions": {
+          "enum": [
+            "all",
+            "last_k",
+            "mean"
+          ]
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "num_layers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "num_kv_heads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "head_dim": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "num_positions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aux": {
+          "type": "object",
+          "description": "model-specific side inputs the receiver needs, e.g. ple_ids for Gemma per-layer embeddings",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "projection": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "name",
+            "scope"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "scope": {
+              "enum": [
+                "within_model",
+                "cross_model"
+              ]
+            },
+            "method": {
+              "type": "string",
+              "description": "e.g. ridge"
+            },
+            "from_space": {
+              "type": "string"
+            },
+            "to_space": {
+              "type": "string"
+            },
+            "ref": {
+              "type": "string",
+              "description": "file: or url: reference to the map weights"
+            }
+          }
+        }
+      ],
+      "description": "null, a named map, or an object; within_model maps (e.g. lm_head space to input-embedding space) do not relax the hash match"
+    },
+    "reason": {
+      "type": "string",
+      "description": "for latent-decline"
+    }
+  }
+}

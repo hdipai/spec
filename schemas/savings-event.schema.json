@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hdip.dev/schemas/0.1/savings-event.schema.json",
+  "title": "HDIP 0.1 Savings event (section 9.4)",
+  "description": "Matches what the reference implementation accepts at POST /bridge/event. 'hdip' and 'quality' are optional in 0.1.",
+  "type": "object",
+  "required": ["source", "tokens_saved", "seconds_saved"],
+  "properties": {
+    "hdip": {"const": "0.1"},
+    "id": {"type": "string"},
+    "source": {"enum": ["proxy", "studio", "extension", "agent", "bench"]},
+    "measured": {"type": "boolean", "default": false, "description": "true only when both arms ran on the same executor; measured values may be negative"},
+    "at": {"type": "number", "description": "Unix time in milliseconds"},
+    "model": {"type": "string"},
+    "site": {"type": "string"},
+    "label": {"type": "string"},
+    "detail": {"enum": ["min", "bal", "full"]},
+    "tokens_saved": {"type": "number"},
+    "seconds_saved": {"type": "number"},
+    "out_ratio": {"type": "number", "exclusiveMinimum": 0, "description": "original output tokens / translated output tokens"},
+    "replaces": {"type": "string", "description": "id of an estimated event this measured one supersedes"},
+    "quality": {
+      "type": "object",
+      "properties": {
+        "original": {"type": "integer", "minimum": 1, "maximum": 5},
+        "translated": {"type": "integer", "minimum": 1, "maximum": 5},
+        "judge": {"type": "string"}
+      }
+    }
+  }
+}

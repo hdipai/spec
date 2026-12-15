@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hdip-bridge"
+version = "0.0.1"
+description = "HDIP Bridge: reference app for HDIP (High Density Instruction Protocol)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["hdip>=0.1.0a1"]
+authors = [{ name = "HDIP", email = "hello@hdip.ai" }]
+classifiers = ["Development Status :: 1 - Planning", "Programming Language :: Python :: 3"]
+
+[project.urls]
+Homepage = "https://hdip.ai"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hdip_bridge"]

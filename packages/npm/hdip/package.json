@@ -1,0 +1,11 @@
+{
+  "name": "hdip",
+  "version": "0.1.0-alpha.1",
+  "description": "HDIP (High Density Instruction Protocol) instruction-line helpers",
+  "main": "index.js",
+  "license": "Apache-2.0",
+  "author": "HDIP <hello@hdip.ai>",
+  "homepage": "https://hdip.ai",
+  "keywords": ["llm", "prompt", "protocol", "hdip"],
+  "files": ["index.js", "README.md", "LICENSE"]
+}
