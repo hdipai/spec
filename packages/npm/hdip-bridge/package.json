@@ -1,11 +1,17 @@
 {
   "name": "hdip-bridge",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "HDIP Bridge: reference app for HDIP (High Density Instruction Protocol)",
   "main": "index.js",
   "license": "Apache-2.0",
   "author": "HDIP <hello@hdip.ai>",
   "homepage": "https://hdip.ai",
-  "dependencies": { "hdip": "^0.1.0-alpha.1" },
-  "files": ["index.js", "README.md", "LICENSE"]
+  "dependencies": {
+    "@hdip/core": "^0.1.0-alpha.1"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ]
 }
