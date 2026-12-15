@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hdip"
+version = "0.1.0a1"
+description = "Reference reader for HDIP (High Density Instruction Protocol) instruction lines"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "HDIP", email = "hello@hdip.ai" }]
+keywords = ["llm", "prompt", "protocol", "hdip"]
+classifiers = ["Development Status :: 2 - Pre-Alpha", "Programming Language :: Python :: 3"]
+
+[project.urls]
+Homepage = "https://hdip.ai"

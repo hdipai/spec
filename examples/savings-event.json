@@ -1,0 +1,16 @@
+{
+  "hdip": "0.1",
+  "id": "e-55",
+  "source": "studio",
+  "measured": true,
+  "model": "gemma4:12b-it-qat",
+  "detail": "bal",
+  "label": "Studio compare",
+  "tokens_saved": 928,
+  "seconds_saved": 19.8,
+  "quality": {
+    "original": 5,
+    "translated": 2,
+    "judge": "gemma4:12b-it-qat"
+  }
+}
