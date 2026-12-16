@@ -26,3 +26,5 @@ detail levels and output policy, compaction, cache rules, savings events) and ad
   `proxy` / `model` / `off` (5.6), `X-HDIP-Tier` and `X-HDIP-Meter` controls, and per-tier,
   score-cost-time reporting with published losses (9.5). Motivated by the Freehand harness study
   (arXiv:2612.02442).
+- Budget profile (4.3) and compaction parameters (5.2, 5.5) are now described in words; exact values
+  are implementation settings and no longer listed (2026-12-16).

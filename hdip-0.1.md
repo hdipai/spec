@@ -291,20 +291,21 @@ the policy does not limit tool calls, code or file content.
 
 ### 4.3 Default budget profile (informative)
 
-Implementations may tune these numbers; the reference implementation ships them as defaults.
+Implementations choose and tune the exact ceilings; they are implementation settings and are not
+part of this specification. The table gives the shape of a profile.
 
 | Opcode | `min` | `bal` | `full` |
 |---|---|---|---|
-| `ANS` | under 50 words | under 100 words | under 200 words |
-| `EXPL` | under 80 words | under 150 words | under 350 words, one example |
-| `SUMM` | under 60 words | under 120 words | under 250 words |
-| `ENUM` | at most 5 one-line items | at most 7 one-line items | at most 10 items |
-| `GEN` | under 120 words | under 200 words | under 350 words |
-| `REC` | top pick, one line | top 3, one line each | top 3, one reason each |
-| `CMP` | a short table | a short table | a table and a two-line verdict |
-| `PLAN` | at most 5 steps | at most 7 steps | at most 10 steps |
-| `ANLZ` | at most 3 findings | at most 5 findings | at most 8 findings, with evidence |
-| `FIX` | corrected version only | corrected version only | plus a two-line explanation |
+| `ANS` | a few sentences | a short paragraph | a few paragraphs |
+| `EXPL` | a short paragraph | a paragraph or two | several paragraphs, one example |
+| `SUMM` | a few sentences | a short paragraph | a few paragraphs |
+| `ENUM` | a few one-line items | several one-line items | a longer list |
+| `GEN` | a short draft | a medium draft | a full draft |
+| `REC` | top pick, one line | a short list, one line each | a short list, one reason each |
+| `CMP` | a short table | a table and a brief recommendation | a table and a verdict |
+| `PLAN` | a few steps | several steps | a fuller list of steps |
+| `ANLZ` | a few findings | several findings with evidence | more findings, with evidence |
+| `FIX` | corrected version only | corrected version only | plus a brief explanation |
 | `EDIT` | revised text only | revised text only | plus a list of key changes |
 
 When a per-message budget is used (for chat UIs with no system position), it is appended to the
@@ -384,7 +385,7 @@ A conforming compactor runs these passes, cheapest first, and stops when the con
 
 - **Leading system content is never compacted.**
 - **The recent window is never touched.** Messages within the most recent `keep_recent` tokens
-  (reference default: 6,000 estimated tokens) pass through unchanged.
+  pass through unchanged.
 - **Safe cut points only.** A summary cut MUST fall on a plain user turn: never inside a tool call and
   its result, never between an assistant tool call and the tool result that answers it.
 - **Determinism.** Passes 1 and 2 MUST be deterministic. The same history MUST compact to the same
@@ -422,14 +423,12 @@ line in square brackets that names the translator:
 
 `<translator>` is the implementation's display name, for example `HDIP Bridge`.
 
-### 5.5 Default parameters (informative)
+### 5.5 Parameters (informative)
 
-| Parameter | Reference default |
-|---|---|
-| Summarize threshold | 12,000 estimated tokens |
-| Recent window | 6,000 estimated tokens |
-| Tool output trim limit | 2,000 characters (1,000 head + 1,000 tail) |
-| Repeat minimum length | 600 characters |
+An implementation sets four parameters: the summarize threshold and the recent window (both in
+estimated tokens), the tool output trim limit (characters kept at the head and tail) and the minimum
+length of a repeated block. Their values are implementation settings and are not part of this
+specification; keeping them fixed within a session keeps compaction deterministic (C4).
 
 ### 5.6 Compaction modes
 
